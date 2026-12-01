@@ -9,7 +9,7 @@ from Bio.SeqIO.FastaIO import SimpleFastaParser
 
 
 def read_fasta(filename):
-    """Read a FASTA file and return a dictionary {species: sequence}."""
+    """Read a FASTA file and returns a list."""
     sequences = []
     with open(filename, "r") as f:
         for header, sequence in SimpleFastaParser(f):
@@ -40,6 +40,7 @@ def calc_percent_identity(seq1, seq2):
         if a == b:
             matches += 1
 
+    print(matches/compared * 100)
     if compared == 0:
         return 0.0
     else:
